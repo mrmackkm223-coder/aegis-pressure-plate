@@ -9,7 +9,13 @@ The S-03 is a free animated sci-fi floor switch for doors, power systems, and pu
 3. Open the `.blend` project in Blender if you want to adapt the model or animation.
 4. Open the ZIP's `godot/project.godot` in Godot 4.5.1 to try a playable example. Move the cube with A and D or the arrow keys, or click the plate to move the cube onto it and back. Press R to reset.
 
+[Watch the Godot demo](https://www.youtube.com/watch?v=PIoeefAWEXU) to see the pressure plate respond to two objects.
+
 The free asset can be used in commercial games. Do not redistribute or resell it as a standalone asset. See `LICENSE.txt` inside the ZIP for the full terms. The asset was made in Blender with AI-assisted Python. Barlow Condensed is distributed under the included [SIL Open Font License](media/fonts/LICENSE).
+
+## Custom Blender work
+
+[Request a quote](https://docs.google.com/forms/d/e/1FAIpQLSd3O25a2BZxGk1dHL9_1sSO9ZIZ4ROgQf5vanPXQYZMF0eodQ/viewform) with what you need modeled, your target engine, what should move, and your budget if known. [View the watch and court studies](https://mrmackkm223-coder.github.io/game-art-studies/).
 
 ## Preview implementation
 

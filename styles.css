@@ -243,7 +243,8 @@ h1 span + span { margin-top: .055em; }
 }
 
 .asset-format span { padding-inline: .2rem; }
-.asset-format a {
+.asset-format a,
+.text-link {
   display: inline-block;
   padding-block: .2rem;
   color: var(--text);
@@ -251,7 +252,10 @@ h1 span + span { margin-top: .055em; }
   text-underline-offset: .22em;
 }
 
-.asset-format a:hover { color: var(--amber); }
+.asset-format a:hover,
+.text-link:hover { color: var(--amber); }
+
+.text-link { margin-top: .25rem; font-size: .86rem; font-weight: 650; }
 .preview { min-width: 0; }
 
 .preview-stage {
