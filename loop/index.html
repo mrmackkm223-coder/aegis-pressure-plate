@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0e1115">
+    <meta name="description" content="A transparent WebM motion study of the AEGIS S-03 pressure plate by Mack Morton.">
+    <title>AEGIS S-03 Motion Study | ForgeWorld Gaming</title>
+    <link rel="preload" href="../media/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+      @font-face {
+        font-family: "Barlow Condensed";
+        src: url("../media/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2");
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: dark;
+        --bg: #0e1115;
+        --panel: #141a20;
+        --line: #303a43;
+        --text: #f1f2eb;
+        --muted: #a8b2bc;
+        --amber: #ffb573;
+        --cyan: #85e6eb;
+        --ink: #17120e;
+        --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+        --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        --dark: #172735;
+        --light: #e8e4d9;
+        --contrast: #85e6eb;
+        --gutter: clamp(.9rem, 4vw, 3rem);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at 25% 0%, #19232b, transparent 44rem), var(--bg);
+        color: var(--text);
+        font: 1rem/1.55 system-ui, sans-serif;
+      }
+
+      figure, h1, h2, p { margin: 0; }
+      a { color: inherit; }
+      button, input { font: inherit; }
+      :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+      .shell {
+        width: min(100% - var(--gutter) * 2, 72rem);
+        margin-inline: auto;
+      }
+
+      .site-header { border-bottom: 1px solid var(--line); }
+      .header-inner {
+        display: flex;
+        min-height: 3.75rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: .7rem;
+      }
+
+      .wordmark {
+        display: inline-flex;
+        align-items: center;
+        gap: .65rem;
+        font-weight: 760;
+        font-size: .95rem;
+        line-height: 1.1;
+      }
+
+      .wordmark small {
+        display: block;
+        margin-top: .24rem;
+        color: var(--muted);
+        font: 600 .57rem/1 var(--mono);
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+
+      .forge-mark {
+        display: grid;
+        justify-items: start;
+        gap: .17rem;
+        width: 1.55rem;
+        transform: skewX(-23deg);
+      }
+
+      .forge-mark i { display: block; height: .2rem; background: var(--amber); }
+      .forge-mark i:nth-child(1) { width: 1.43rem; }
+      .forge-mark i:nth-child(2) { width: 1.02rem; }
+      .forge-mark i:nth-child(3) { width: .62rem; }
+
+      .full-demo {
+        padding-block: .7rem;
+        color: var(--muted);
+        font-size: .86rem;
+        text-decoration: none;
+      }
+
+      .full-demo:hover { color: var(--text); }
+      .accent { color: var(--amber); }
+      main { padding-block: clamp(1.15rem, 3vw, 2.5rem) 2rem; }
+
+      .eyebrow {
+        margin-bottom: .5rem;
+        color: var(--amber);
+        font: 700 .7rem/1.3 var(--mono);
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+
+      h1, h2 { font-family: var(--display); text-transform: uppercase; }
+      h1 {
+        margin-bottom: clamp(.85rem, 2.35vw, 1.55rem);
+        font-size: clamp(2.1rem, 5.6vw, 4.7rem);
+        line-height: .99;
+        letter-spacing: -.017em;
+      }
+
+      .study {
+        display: grid;
+        grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+        gap: clamp(1.1rem, 3.5vw, 3rem);
+        align-items: start;
+      }
+
+      .player {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: .28rem;
+        background: var(--panel);
+      }
+
+      .stage {
+        display: grid;
+        aspect-ratio: 912 / 598;
+        overflow: hidden;
+        background-color: var(--dark);
+        background-image: linear-gradient(90deg, #fff1 1px, transparent 1px),
+          linear-gradient(#fff1 1px, transparent 1px),
+          radial-gradient(ellipse at 50% 44%, #fff2, transparent 72%);
+        background-size: 2rem 2rem, 2rem 2rem, 100% 100%;
+        background-position: center;
+      }
+
+      .stage[data-surface="light"], .stage[data-surface="contrast"] {
+        background-image: linear-gradient(90deg, #101a2526 1px, transparent 1px),
+          linear-gradient(#101a2526 1px, transparent 1px);
+      }
+
+      .stage[data-surface="light"] { background-color: var(--light); }
+      .stage[data-surface="contrast"] { background-color: var(--contrast); }
+
+      .stage :is(img, video) {
+        grid-area: 1 / 1;
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        object-fit: contain;
+      }
+
+      .player-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .2rem .8rem;
+        padding: .42rem .7rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .surface-options {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 .3rem;
+        font-size: .78rem;
+      }
+
+      .surface-label { margin-inline: .25rem .2rem; color: var(--muted); }
+      .swatch {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        min-height: 2.75rem;
+        cursor: pointer;
+      }
+
+      .swatch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+      .swatch span {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        padding: .27rem .47rem;
+        border: 1px solid transparent;
+        border-radius: .2rem;
+      }
+
+      .swatch span::before {
+        width: .8rem;
+        height: .8rem;
+        border: 1px solid #a8b2bc;
+        border-radius: 50%;
+        background: var(--swatch);
+        content: "";
+      }
+
+      .swatch input:checked + span { background: #232c35; border-color: #a8b2bc; }
+      .swatch input:is(:hover, :focus-visible) + span { outline: 2px solid var(--cyan); outline-offset: 1px; }
+      .swatch-dark { --swatch: var(--dark); }
+      .swatch-light { --swatch: var(--light); }
+      .swatch-contrast { --swatch: var(--contrast); }
+
+      .playback {
+        display: inline-flex;
+        align-items: center;
+        gap: .55rem;
+        min-height: 2.75rem;
+        padding: .45rem .7rem;
+        border: 1px solid var(--line);
+        border-radius: .2rem;
+        background: transparent;
+        color: var(--text);
+        font-size: .85rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .playback:hover { border-color: var(--amber); }
+      .playback-icon { width: .66rem; color: var(--amber); }
+      .player-status { color: var(--muted); font-size: .85rem; padding: .25rem; }
+      .player-status:empty { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; }
+
+      .details { padding-top: .2rem; }
+      .format {
+        color: var(--cyan);
+        font: 700 .72rem/1.4 var(--mono);
+        letter-spacing: .1em;
+        text-transform: uppercase;
+      }
+
+      .details h2 { margin: .48rem 0 .5rem; font-size: clamp(1.65rem, 2.7vw, 2.25rem); line-height: 1; }
+      .timing { color: #c0c8ce; font-size: .92rem; }
+
+      .download {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        min-height: 2.75rem;
+        margin-top: .45rem;
+        color: var(--text);
+        font-size: .88rem;
+        font-weight: 700;
+        text-underline-offset: .24em;
+      }
+
+      .quote {
+        margin-top: .9rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .quote p { margin-bottom: .65rem; font-size: .91rem; }
+      .quote a {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        min-height: 2.75rem;
+        padding: .55rem .85rem;
+        border-radius: .2rem;
+        background: var(--amber);
+        color: var(--ink);
+        font-size: .9rem;
+        font-weight: 750;
+        text-decoration: none;
+      }
+
+      .quote a:hover { background: #ffc790; }
+      .credit {
+        margin-top: clamp(1.2rem, 3vw, 2rem);
+        padding-top: .85rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: .8rem;
+      }
+
+      @media (max-width: 48rem) {
+        .study { grid-template-columns: minmax(0, 1fr); }
+        .details { max-width: 39rem; }
+      }
+
+      @media (max-width: 30rem) {
+        .surface-label { flex-basis: 100%; }
+        .player-bar { padding-inline: .55rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <span class="wordmark">
+          <span class="forge-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>ForgeWorld <small>Gaming / Studio</small></span>
+        </span>
+        <a class="full-demo" href="../">Full demo <span class="accent" aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <p class="eyebrow">Web motion study</p>
+      <h1><span class="accent">AEGIS S-03</span> Pressure Plate</h1>
+      <div class="study">
+        <figure class="player" aria-label="Transparent pressure plate loop">
+          <div class="stage" data-surface="dark">
+            <img id="still" src="../media/switch/00.jpg" width="912" height="598" alt="AEGIS S-03 pressure plate at rest" fetchpriority="high">
+            <video id="loop" src="./AEGIS-S03-Loop.webm" aria-label="The pressure plate depresses, the gauge slides to ON, and both return to rest" preload="auto" muted loop playsinline hidden></video>
+          </div>
+          <figcaption class="player-bar">
+            <div class="surface-options" role="radiogroup" aria-labelledby="surface-label" hidden>
+              <span class="surface-label" id="surface-label">Background</span>
+              <label class="swatch swatch-dark"><input type="radio" name="surface" value="dark" checked><span>Dark</span></label>
+              <label class="swatch swatch-light"><input type="radio" name="surface" value="light"><span>Light</span></label>
+              <label class="swatch swatch-contrast"><input type="radio" name="surface" value="contrast"><span>Cyan</span></label>
+            </div>
+            <button class="playback" type="button" aria-controls="loop" hidden>
+              <span class="playback-icon" aria-hidden="true">▶</span>
+              <span class="playback-label">Play loop</span>
+            </button>
+            <p class="player-status" role="status"></p>
+            <noscript><p class="player-status">Still preview. Download the WebM to view the loop.</p></noscript>
+          </figcaption>
+        </figure>
+
+        <section class="details" aria-labelledby="timing-title">
+          <p class="format">Transparent WebM · 24 fps</p>
+          <h2 id="timing-title">Press and release</h2>
+          <p class="timing">Each 0.75-second stroke starts and ends with a three-frame hold as the deck eases through 24 mm of travel over 12 frames and the gauge slides with it, then the motion reverses for a seamless 1.5-second, 36-frame loop.</p>
+          <a class="download" href="./AEGIS-S03-Loop.webm" download>Download alpha WebM <span class="accent" aria-hidden="true">↓</span></a>
+          <div class="quote">
+            <p>Need a custom loop for your site or product?</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSd3O25a2BZxGk1dHL9_1sSO9ZIZ4ROgQf5vanPXQYZMF0eodQ/viewform">Request a quote <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </div>
+
+      <footer class="credit">An independent study by Mack Morton at ForgeWorld Gaming. Made in Blender with AI-assisted Python.</footer>
+    </main>
+
+    <script>
+      const video = document.querySelector("#loop");
+      const still = document.querySelector("#still");
+      const stage = document.querySelector(".stage");
+      const surfaces = document.querySelector(".surface-options");
+      const playback = document.querySelector(".playback");
+      const playbackIcon = playback.querySelector(".playback-icon");
+      const playbackLabel = playback.querySelector(".playback-label");
+      const status = document.querySelector(".player-status");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let shouldAutoplay = !reducedMotion.matches;
+
+      function showVideoFrame() {
+        video.hidden = false;
+        still.hidden = true;
+        surfaces.hidden = false;
+        playback.hidden = false;
+        status.textContent = "";
+        updatePlaybackLabel();
+
+        if (shouldAutoplay) {
+          shouldAutoplay = false;
+          if (video.paused) {
+            playLoop();
+          }
+        }
+      }
+
+      function showStill() {
+        video.hidden = true;
+        still.hidden = false;
+        surfaces.hidden = true;
+        playback.hidden = true;
+        status.textContent = "Still preview. WebM playback is unavailable in this browser.";
+      }
+
+      function updatePlaybackLabel() {
+        playbackLabel.textContent = video.paused ? "Play loop" : "Pause loop";
+        playbackIcon.textContent = video.paused ? "▶" : "Ⅱ";
+      }
+
+      async function playLoop() {
+        try {
+          await video.play();
+        } catch (error) {
+          if (error.name === "NotSupportedError") {
+            showStill();
+          }
+        }
+      }
+
+      video.addEventListener("loadeddata", showVideoFrame);
+      video.addEventListener("canplay", showVideoFrame);
+      video.addEventListener("playing", showVideoFrame);
+      video.addEventListener("play", updatePlaybackLabel);
+      video.addEventListener("pause", updatePlaybackLabel);
+      video.addEventListener("error", showStill);
+      surfaces.addEventListener("change", (event) => {
+        stage.dataset.surface = event.target.value;
+      });
+      playback.addEventListener("click", () => {
+        shouldAutoplay = false;
+        if (video.paused) {
+          playLoop();
+        } else {
+          video.pause();
+        }
+      });
+      reducedMotion.addEventListener("change", (event) => {
+        if (event.matches) {
+          shouldAutoplay = false;
+          video.pause();
+        }
+      });
+
+      if (video.error) {
+        showStill();
+      } else if (video.readyState >= video.HAVE_CURRENT_DATA) {
+        showVideoFrame();
+      } else if (!video.canPlayType("video/webm; codecs=vp9")) {
+        showStill();
+      } else {
+        playback.hidden = false;
+      }
+    </script>
+  </body>
+</html>
